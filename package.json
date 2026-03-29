@@ -1,0 +1,15 @@
+{
+  "name": "pulsenft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PulseNFT — Solana NFT Analytics Platform",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static site — no build step'",
+    "start": "npx serve public"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "@solana/web3.js": "^1.95.0"
+  }
+}
