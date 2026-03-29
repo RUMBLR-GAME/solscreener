@@ -1,4 +1,4 @@
-# PulseNFT — Backend Architecture Brief
+# SolScreener — Backend Architecture Brief
 
 ## For: Gray Sunderland / Claude Code Implementation
 ## Date: March 2026
@@ -7,13 +7,13 @@
 
 ## Overview
 
-PulseNFT needs a lightweight backend that does 3 things:
+SolScreener needs a lightweight backend that does 3 things:
 
 1. **Aggregates** NFT collection data from Helius DAS API + Magic Eden + Tensor
 2. **Caches** normalized data in Supabase so the frontend never hits third-party APIs directly
 3. **Discovers** new mints by monitoring on-chain Candy Machine / Metaplex program deployments
 
-The frontend (pulsenftnft.html) is structured to consume a simple JSON API. Swapping mock data for live data is a find-and-replace on the data array.
+The frontend (solscreenernft.html) is structured to consume a simple JSON API. Swapping mock data for live data is a find-and-replace on the data array.
 
 ---
 
@@ -24,7 +24,7 @@ The frontend (pulsenftnft.html) is structured to consume a simple JSON API. Swap
 - **Primary Data:** Helius API (key: `8079ba4f-7269-4660-a8d4-cd25c756fb6d`)
 - **Secondary Data:** Magic Eden REST API (no key needed), Tensor GraphQL API
 - **Hosting:** Vercel (same as graysunderland.com)
-- **Repo:** New repo `pulsenft` under your GitHub
+- **Repo:** New repo `solscreener` under your GitHub
 
 ---
 
@@ -192,7 +192,7 @@ Returns current SOL/USD price (cached, refreshed every 30s).
 
 ### Cron: Mint Discovery (every 5 minutes) ← THE ALPHA
 
-This is how PulseNFT finds mints before everyone else:
+This is how SolScreener finds mints before everyone else:
 
 ```
 1. Use Helius Enhanced Transactions API filtered for:
@@ -211,7 +211,7 @@ This is how PulseNFT finds mints before everyone else:
    c. Alert when mint goes live
 ```
 
-This approach detects mints at the on-chain program level — before they appear on any marketplace. A Candy Machine deployment happens hours or days before the actual mint. PulseNFT users see it first.
+This approach detects mints at the on-chain program level — before they appear on any marketplace. A Candy Machine deployment happens hours or days before the actual mint. SolScreener users see it first.
 
 ### Alert Engine
 
@@ -283,7 +283,7 @@ Set up a Helius webhook for NFT_SALE events above threshold:
 const webhook = await fetch('https://api.helius.xyz/v0/webhooks?api-key=YOUR_KEY', {
   method: 'POST',
   body: JSON.stringify({
-    webhookURL: 'https://pulsenft.vercel.app/api/webhook/helius',
+    webhookURL: 'https://solscreener.vercel.app/api/webhook/helius',
     transactionTypes: ['NFT_SALE', 'NFT_LISTING'],
     accountAddresses: [/* collection addresses */],
     webhookType: 'enhanced'
@@ -348,7 +348,7 @@ async function loadAlerts() {
 
 ## Deployment Steps
 
-1. Create repo: `github.com/RUMBLR-GAME/pulsenft`
+1. Create repo: `github.com/RUMBLR-GAME/solscreener`
 2. Initialize Vercel project linked to repo
 3. Set environment variables in Vercel:
    - `HELIUS_API_KEY`
@@ -389,7 +389,7 @@ Scale to Helius Business ($499/mo) when you need webhooks at scale and more than
 
 ## What This Gives You
 
-When wired up, PulseNFT will:
+When wired up, SolScreener will:
 
 1. Auto-discover every new Solana NFT collection that deploys a Candy Machine — before it's listed anywhere
 2. Track floor prices, volume, and sales across all major collections in real-time

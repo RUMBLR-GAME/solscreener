@@ -1,16 +1,18 @@
-# PulseNFT
+# SolScreener
 
-**Solana is our home. NFTs are our pulse.**
+**See it first. Move faster.**
 
-Real-time Solana NFT analytics — floor prices, whale tracking, mint discovery, market heatmaps.
+Real-time Solana NFT analytics — floor prices, whale tracking, mint discovery, AI signals, market heatmaps.
 
 ## Repo Structure
 
 ```
-pulsenft/
+solscreener/
 ├── public/
 │   ├── index.html          ← Frontend (self-contained)
-│   └── favicon.svg         ← Brand icon
+│   ├── favicon.svg         ← S mark icon
+│   ├── logo-mark.svg       ← S mark only
+│   └── logo-full.svg       ← Full wordmark
 ├── api/
 │   ├── collections.js      ← GET /api/collections
 │   ├── mints.js            ← GET /api/mints
@@ -46,11 +48,11 @@ Set in Vercel dashboard (Settings > Environment Variables):
 
 ### 3. Deploy
 ```bash
-cd pulsenft
+cd solscreener
 git init
 git add -A
-git commit -m "PulseNFT v1"
-git remote add origin https://github.com/RUMBLR-GAME/pulsenft.git
+git commit -m "SolScreener v1"
+git remote add origin https://github.com/RUMBLR-GAME/solscreener.git
 git push -u origin main
 ```
 
@@ -67,6 +69,7 @@ Then connect the repo to Vercel. Cron jobs will auto-start.
 ## Cost
 
 - Helius Developer: $49/mo
+- Claude Haiku API (AI signals): ~$15/mo
 - Supabase: Free tier
 - Vercel: Free tier (Hobby plan for cron)
-- **Total: ~$49/mo**
+- **Total: ~$65/mo**
